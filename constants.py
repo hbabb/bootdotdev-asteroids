@@ -4,3 +4,7 @@ PLAYER_RADIUS = 20 # radius of player's ship for collision detection
 LINE_WIDTH = 2 # width of lines that draw the player's ship
 PLAYER_TURN_SPEED = 300
 PLAYER_SPEED = 200
+ASTEROID_MIN_RADIUS = 20
+ASTEROID_KINDS = 3
+ASTEROID_SPAWN_RATE_SECONDS = 0.8
+ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS
