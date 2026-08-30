@@ -1,3 +1,5 @@
+"""Timed random asteroid spawning from the edges of the play area."""
+
 import random
 from collections.abc import Callable
 from typing import ClassVar
@@ -18,6 +20,8 @@ Edge = tuple[pygame.Vector2, Callable[[float], pygame.Vector2]]
 
 
 class AsteroidField(pygame.sprite.Sprite):
+    """Sprite controller that maintains the asteroid spawn schedule."""
+
     containers: ClassVar[pygame.sprite.Group]
 
     edges: ClassVar[list[Edge]] = [
@@ -45,7 +49,7 @@ class AsteroidField(pygame.sprite.Sprite):
 
     def __init__(self) -> None:
         pygame.sprite.Sprite.__init__(self, self.containers)
-        self.spawn_timer = 0.0
+        self.spawn_timer: float = 0.0
 
     def spawn(
         self, radius: float, position: pygame.Vector2, velocity: pygame.Vector2

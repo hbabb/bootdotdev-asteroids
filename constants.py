@@ -1,13 +1,22 @@
-SCREEN_WIDTH = 1280 # width of the game screen
-SCREEN_HEIGHT = 720 # height of the game screen
-PLAYER_RADIUS = 20 # radius of player's ship for collision detection
-LINE_WIDTH = 2 # width of lines that draw the player's ship
+"""Game dimensions, rendering values, speeds, and timing constants."""
+
+# Display
+SCREEN_WIDTH = 1280
+SCREEN_HEIGHT = 720
+LINE_WIDTH = 2
+
+# Player
+PLAYER_RADIUS = 20
 PLAYER_TURN_SPEED = 300
 PLAYER_SPEED = 200
+PLAYER_SHOOT_SPEED = 500
+PLAYER_SHOOT_COOLDOWN_SECONDS = 0.3
+
+# Asteroids
 ASTEROID_MIN_RADIUS = 20
 ASTEROID_KINDS = 3
 ASTEROID_SPAWN_RATE_SECONDS = 0.8
 ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS
+
+# Projectiles
 SHOT_RADIUS = 5
-PLAYER_SHOOT_SPEED = 500
-PLAYER_SHOOT_COOLDOWN_SECONDS = 0.3

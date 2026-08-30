@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import pygame
 import pytest
 
-import asteroidfield as asteroid_field_module
-from asteroidfield import AsteroidField
+import asteroid_field as asteroid_field_module
+from asteroid_field import AsteroidField
 from constants import (
     ASTEROID_MAX_RADIUS,
     ASTEROID_MIN_RADIUS,
@@ -18,9 +18,7 @@ from constants import (
 @pytest.fixture
 def deterministic_random(monkeypatch: pytest.MonkeyPatch) -> None:
     """Fix every random field choice to a known first-edge spawn."""
-    monkeypatch.setattr(
-        asteroid_field_module.random, "choice", lambda edges: edges[0]
-    )
+    monkeypatch.setattr(asteroid_field_module.random, "choice", lambda edges: edges[0])
     monkeypatch.setattr(
         asteroid_field_module.random, "uniform", lambda _low, _high: 0.5
     )

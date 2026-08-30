@@ -1,6 +1,6 @@
 """Tests for circular collision geometry."""
 
-from circleshape import CircleShape
+from circle_shape import CircleShape
 
 
 def test_overlapping_circles_collide() -> None:

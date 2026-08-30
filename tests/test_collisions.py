@@ -25,9 +25,7 @@ def test_shot_destroys_minimum_asteroid(sprite_groups: SimpleNamespace) -> None:
     Asteroid(100, 100, ASTEROID_MIN_RADIUS)
     Shot(100, 100)
 
-    game_over = resolve_collisions(
-        player, sprite_groups.asteroids, sprite_groups.shots
-    )
+    game_over = resolve_collisions(player, sprite_groups.asteroids, sprite_groups.shots)
 
     assert not game_over
     assert len(sprite_groups.asteroids) == 0
@@ -45,9 +43,7 @@ def test_two_overlapping_shots_split_asteroid_only_once(
     Shot(100, 100)
     Shot(100, 100)
 
-    game_over = resolve_collisions(
-        player, sprite_groups.asteroids, sprite_groups.shots
-    )
+    game_over = resolve_collisions(player, sprite_groups.asteroids, sprite_groups.shots)
 
     assert not game_over
     assert len(sprite_groups.asteroids) == 2

@@ -1,8 +1,10 @@
+"""Moving asteroid sprites and split behavior."""
+
 import random
 
 import pygame
 
-from circleshape import CircleShape
+from circle_shape import CircleShape
 from constants import (
     ASTEROID_MAX_RADIUS,
     ASTEROID_MIN_RADIUS,
@@ -13,6 +15,8 @@ from constants import (
 
 
 class Asteroid(CircleShape):
+    """Circular hazard that splits into faster, smaller children when hit."""
+
     def __init__(self, x: float, y: float, radius: float) -> None:
         super().__init__(x, y, radius)
 
@@ -21,12 +25,11 @@ class Asteroid(CircleShape):
 
     def update(self, dt: float) -> None:
         self.position += self.velocity * dt
-        if self.is_outside_bounds(
-            SCREEN_WIDTH, SCREEN_HEIGHT, ASTEROID_MAX_RADIUS
-        ):
+        if self.is_outside_bounds(SCREEN_WIDTH, SCREEN_HEIGHT, ASTEROID_MAX_RADIUS):
             self.kill()
 
-    def split(self):
+    def split(self) -> None:
+        """Destroy this asteroid and create two children when large enough."""
         self.kill()
         if self.radius <= ASTEROID_MIN_RADIUS:
             return

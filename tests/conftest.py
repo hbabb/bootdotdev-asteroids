@@ -6,7 +6,7 @@ import pygame
 import pytest
 
 from asteroid import Asteroid
-from asteroidfield import AsteroidField
+from asteroid_field import AsteroidField
 from player import Player
 from shot import Shot
 

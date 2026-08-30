@@ -1,12 +1,16 @@
+"""Shared geometry and lifecycle helpers for circular game sprites."""
+
+from typing import ClassVar
+
 import pygame
 
 
-# Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
-    containers: tuple[pygame.sprite.Group, ...]
+    """Base sprite with circular collision bounds and vector-based motion."""
+
+    containers: ClassVar[tuple[pygame.sprite.Group, ...]]
 
     def __init__(self, x: float, y: float, radius: float) -> None:
-        # we will be using this later
         if hasattr(self, "containers"):
             super().__init__(*self.containers)
         else:
@@ -17,12 +21,12 @@ class CircleShape(pygame.sprite.Sprite):
         self.radius = radius
 
     def draw(self, screen: pygame.Surface) -> None:
-        # must override
-        pass
+        """Draw the concrete sprite on the active surface."""
+        raise NotImplementedError
 
     def update(self, dt: float) -> None:
-        # must override
-        pass
+        """Advance the concrete sprite by one frame."""
+        raise NotImplementedError
 
     def is_outside_bounds(
         self, width: float, height: float, margin: float = 0.0
@@ -36,4 +40,5 @@ class CircleShape(pygame.sprite.Sprite):
         )
 
     def collides_with(self, other: "CircleShape") -> bool:
+        """Return whether this circular bound overlaps another."""
         return self.position.distance_to(other.position) <= self.radius + other.radius

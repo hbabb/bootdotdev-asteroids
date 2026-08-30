@@ -28,7 +28,9 @@ def test_rotate_and_move_follow_player_heading() -> None:
 
     assert player.rotation == pytest.approx(PLAYER_TURN_SPEED * 0.25)
     expected_direction = pygame.Vector2(0, 1).rotate(player.rotation)
-    expected_position = pygame.Vector2(100, 100) + expected_direction * PLAYER_SPEED * 0.25
+    expected_position = (
+        pygame.Vector2(100, 100) + expected_direction * PLAYER_SPEED * 0.25
+    )
     assert_vector_close(player.position, expected_position)
 
 
