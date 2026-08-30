@@ -1,7 +1,7 @@
 [project]
 name = "Asteroids"
 version = "0.1.0"
-description = "Boot.dev: Asteroid"
+description = "A tested Pygame implementation of the classic Asteroids arcade game"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
