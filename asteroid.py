@@ -3,7 +3,13 @@ import random
 import pygame
 
 from circleshape import CircleShape
-from constants import LINE_WIDTH, ASTEROID_MIN_RADIUS
+from constants import (
+    ASTEROID_MAX_RADIUS,
+    ASTEROID_MIN_RADIUS,
+    LINE_WIDTH,
+    SCREEN_HEIGHT,
+    SCREEN_WIDTH,
+)
 from logger import log_event
 
 
@@ -16,6 +22,10 @@ class Asteroid(CircleShape):
 
     def update(self, dt: float) -> None:
         self.position += self.velocity * dt
+        if self.is_outside_bounds(
+            SCREEN_WIDTH, SCREEN_HEIGHT, ASTEROID_MAX_RADIUS
+        ):
+            self.kill()
 
     def split(self):
         self.kill()

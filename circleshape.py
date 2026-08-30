@@ -24,5 +24,16 @@ class CircleShape(pygame.sprite.Sprite):
         # must override
         pass
 
+    def is_outside_bounds(
+        self, width: float, height: float, margin: float = 0.0
+    ) -> bool:
+        """Return whether the sprite center passed the padded play area."""
+        return (
+            self.position.x < -margin
+            or self.position.x > width + margin
+            or self.position.y < -margin
+            or self.position.y > height + margin
+        )
+
     def collides_with(self, other: "CircleShape") -> bool:
         return self.position.distance_to(other.position) <= self.radius + other.radius
