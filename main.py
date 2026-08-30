@@ -1,5 +1,3 @@
-import sys
-
 import pygame
 
 from asteroid import Asteroid
@@ -32,19 +30,27 @@ def resolve_collisions(
     return False
 
 
-def main():
+def main() -> None:
+    """Initialize Pygame, run one session, and always release its resources."""
     pygame.init()
+    try:
+        run_game()
+    finally:
+        pygame.quit()
+
+
+def run_game() -> None:
+    """Run frames until the window closes or the player is hit."""
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0.0
 
-    # Create groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
     shots = pygame.sprite.Group()
 
-    # Set the containers
+    # Concrete sprites join these shared groups when they are constructed.
     Player.containers = (updatable, drawable)
     Asteroid.containers = (updatable, drawable, asteroids)
     AsteroidField.containers = updatable
@@ -64,18 +70,15 @@ def main():
 
         if resolve_collisions(player, asteroids, shots):
             print("Game over!")
-            sys.exit()
+            return
 
-        screen.fill("black")    # clear the screen
-
+        screen.fill("black")
         for obj in drawable:
             obj.draw(screen)
+        pygame.display.flip()
 
-        pygame.display.flip()   # update the display
-
-        # limit the framerate to 60 FPS
+        # Convert Pygame's millisecond frame time to seconds for movement.
         dt = clock.tick(60) / 1000
-        # print(dt)
 
 
 if __name__ == "__main__":
