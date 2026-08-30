@@ -6,19 +6,11 @@ import pygame
 import pytest
 
 import asteroid as asteroid_module
-import main as main_module
 from asteroid import Asteroid
 from constants import ASTEROID_MIN_RADIUS
 from main import resolve_collisions
 from player import Player
 from shot import Shot
-
-
-@pytest.fixture(autouse=True)
-def disable_event_logging(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Keep collision tests isolated from diagnostic log files."""
-    monkeypatch.setattr(main_module, "log_event", lambda *_args, **_kwargs: None)
-    monkeypatch.setattr(asteroid_module, "log_event", lambda *_args, **_kwargs: None)
 
 
 def test_player_collision_reports_game_over(sprite_groups: SimpleNamespace) -> None:

@@ -10,7 +10,6 @@ from constants import (
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
 )
-from logger import log_event
 
 
 class Asteroid(CircleShape):
@@ -31,7 +30,6 @@ class Asteroid(CircleShape):
         self.kill()
         if self.radius <= ASTEROID_MIN_RADIUS:
             return
-        log_event("asteroid_split")
         new_angle = random.uniform(20, 50)
         vector_a = self.velocity.rotate(new_angle)
         vector_b = self.velocity.rotate(-new_angle)

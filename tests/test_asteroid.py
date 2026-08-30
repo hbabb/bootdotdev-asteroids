@@ -41,7 +41,6 @@ def test_larger_asteroid_splits_into_two_children(
     sprite_groups: SimpleNamespace,
 ) -> None:
     monkeypatch.setattr(asteroid_module.random, "uniform", lambda _low, _high: 30)
-    monkeypatch.setattr(asteroid_module, "log_event", lambda *_args, **_kwargs: None)
     parent = Asteroid(10, 20, ASTEROID_MIN_RADIUS * 3)
     parent.velocity = pygame.Vector2(100, 0)
 
