@@ -2,12 +2,34 @@ import sys
 
 import pygame
 
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state, log_event
-from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from logger import log_event, log_state
+from player import Player
 from shot import Shot
+
+
+def resolve_collisions(
+    player: Player,
+    asteroids: pygame.sprite.Group,
+    shots: pygame.sprite.Group,
+) -> bool:
+    """Resolve one frame of collisions and report whether the player was hit."""
+    for asteroid in asteroids:
+        if asteroid.collides_with(player):
+            log_event("player_hit")
+            return True
+
+        for shot in shots:
+            if asteroid.collides_with(shot):
+                log_event("asteroid_shot")
+                asteroid.split()
+                shot.kill()
+                # A killed asteroid must not process another shot this frame.
+                break
+
+    return False
 
 
 def main():
@@ -29,7 +51,7 @@ def main():
     Shot.containers = (updatable, drawable, shots)
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
-    asteroid_field = AsteroidField()
+    AsteroidField()
 
     while True:
         log_state()
@@ -40,17 +62,9 @@ def main():
 
         updatable.update(dt)
 
-        for asteroid in asteroids:
-            if asteroid.collides_with(player):
-                log_event("player_hit")
-                print("Game over!")
-                sys.exit()
-
-            for shot in shots:
-                if asteroid.collides_with(shot):
-                    log_event("asteroid_shot")
-                    asteroid.split()
-                    shot.kill()
+        if resolve_collisions(player, asteroids, shots):
+            print("Game over!")
+            sys.exit()
 
         screen.fill("black")    # clear the screen
 
